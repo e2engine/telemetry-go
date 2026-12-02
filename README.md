@@ -48,10 +48,11 @@ malformed version-1 data, the client calls `POST /v1/installations` and saves th
 returned identity atomically. Initialization is idempotent within a process.
 
 `SendEvents` submits one authenticated batch synchronously. Batches must contain
-1–25 events and encode to at most 64 KiB. The client uses a private two-second
-HTTP timeout, respects earlier context cancellation and deadlines, follows no
-redirects, and makes no automatic retries. It has no persistent queue, worker,
-daemon, or background goroutine.
+1–25 events and encode to at most 64 KiB. Registration has a four-second
+HTTP timeout to allow for a slow first request; event delivery has a two-second
+timeout. Both respect earlier context cancellation and deadlines, follow no
+redirects, and make no automatic retries. The client has no persistent queue,
+worker, daemon, or background goroutine.
 
 HTTP 204 means that the telemetry service structurally accepted the request for
 best-effort processing. It does not mean that every event was valid or persisted.

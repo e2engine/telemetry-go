@@ -34,7 +34,10 @@ func (s *Service) SendEvents(ctx context.Context, events []types.Event) error {
 		)
 	}
 
-	return s.sendEvents(ctx, body, token)
+	requestCtx, cancel := context.WithTimeout(ctx, eventTimeout)
+	defer cancel()
+
+	return s.sendEvents(requestCtx, body, token)
 }
 
 type sendEventsBody struct {

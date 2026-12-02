@@ -77,6 +77,22 @@ func TestRegister(t *testing.T) {
 	}
 }
 
+func TestRegisterAllowsSlowFirstRequest(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, _ *http.Request) {
+		time.Sleep(2200 * time.Millisecond)
+		writer.WriteHeader(http.StatusCreated)
+		if err := json.NewEncoder(writer).Encode(coreTestInstallation); err != nil {
+			t.Error(err)
+		}
+	}))
+	t.Cleanup(server.Close)
+
+	got, err := NewService(server.URL).Register(context.Background())
+	if err != nil || got != coreTestInstallation {
+		t.Fatalf("Register() = (%v, %v)", got, err)
+	}
+}
+
 func TestRegisterFailures(t *testing.T) {
 	tests := []struct {
 		name   string
