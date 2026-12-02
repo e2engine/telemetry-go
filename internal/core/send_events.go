@@ -69,10 +69,7 @@ func (s *Service) encodeEvents(events []types.Event) ([]byte, error) {
 func (s *Service) sendEvents(ctx context.Context, body []byte, token string) error {
 	resp, err := s.request(ctx, "/v1/events", token, body)
 	if err != nil {
-		return errors.Join(
-			telemetryerrors.ErrSendEvents,
-			err,
-		)
+		return errorc.WithCause(telemetryerrors.ErrSendEvents, err)
 	}
 	defer resp.Body.Close()
 
