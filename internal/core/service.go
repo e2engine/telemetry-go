@@ -3,12 +3,13 @@ package core
 import (
 	"bytes"
 	"context"
-	"errors"
 	"net"
 	"net/http"
 	"net/url"
 	"sync"
 	"time"
+
+	"github.com/ygrebnov/errorc"
 
 	telemetryerrors "github.com/e2engine/telemetry-go/pkg/errors"
 )
@@ -68,12 +69,12 @@ func getHTTPClient(timeout time.Duration) *http.Client {
 func (s *Service) request(ctx context.Context, path, token string, body []byte) (*http.Response, error) {
 	u, err := url.JoinPath(s.baseURL, path)
 	if err != nil {
-		return nil, errors.Join(telemetryerrors.ErrInvalidURL, err)
+		return nil, errorc.WithCause(telemetryerrors.ErrInvalidURL, err)
 	}
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, u, bytes.NewReader(body))
 	if err != nil {
-		return nil, errors.Join(telemetryerrors.ErrConstructRequest, err)
+		return nil, errorc.WithCause(telemetryerrors.ErrConstructRequest, err)
 	}
 
 	req.Header.Set("Content-Type", "application/json")
@@ -83,7 +84,7 @@ func (s *Service) request(ctx context.Context, path, token string, body []byte) 
 
 	resp, err := s.http.Do(req)
 	if err != nil {
-		return nil, errors.Join(telemetryerrors.ErrDoRequest, err)
+		return nil, errorc.WithCause(telemetryerrors.ErrDoRequest, err)
 	}
 
 	return resp, nil

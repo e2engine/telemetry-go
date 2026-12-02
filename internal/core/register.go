@@ -53,7 +53,7 @@ func (s *Service) Register(ctx context.Context) (model.Installation, error) {
 
 	var registered model.Installation
 	if json.Unmarshal(body, &registered) != nil || !registered.IsValid() {
-		return model.Installation{}, errors.Join(
+		return model.Installation{}, errorc.WithCause(
 			telemetryerrors.ErrRegisterInstallation,
 			telemetryerrors.ErrInvalidInstallationData,
 		)
