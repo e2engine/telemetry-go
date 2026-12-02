@@ -14,7 +14,8 @@ import (
 )
 
 const (
-	defaultTimeout = time.Second * 2
+	registrationTimeout = time.Second * 4
+	eventTimeout        = time.Second * 2
 
 	maxEventsBytes       = 64 * 1024
 	maxRegistrationBytes = 4096
@@ -32,7 +33,7 @@ type Service struct {
 }
 
 func NewService(baseURL string) *Service {
-	return newService(baseURL, getHTTPClient(defaultTimeout))
+	return newService(baseURL, getHTTPClient(registrationTimeout))
 }
 
 func newService(baseURL string, httpClient *http.Client) *Service {
