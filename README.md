@@ -1,13 +1,13 @@
 # E2Engine Telemetry for Go
 
-E2Engine telemetry client. Small, synchronous, and best-effort.
-The existing `Event` model and predefined operation and error constants are the
-wire schema. Events contain no raw diagnostic messages, stack traces, file paths,
-project identifiers, or arbitrary payloads.
+E2Engine telemetry client. 
 
 Part of [E2Engine](https://e2engine.dev), an open-source platform for declarative end-to-end testing.
 
-E2Engine project on GitHub: [E2Engine on GitHub](https://github.com/e2engine).
+Small, synchronous, and best-effort.
+The existing `Event` model and predefined operation and error constants are the
+wire schema. Events contain no raw diagnostic messages, stack traces, file paths,
+project identifiers, or arbitrary payloads.
 
 ## Configuration and opt-out
 
@@ -104,6 +104,12 @@ Unit and integration tests use `httptest` and temporary configuration directorie
 They require no live AWS resources. Run tests separately from local end-to-end
 verification with telemetry-service and DynamoDB Local. Do not publish this module
 until that end-to-end flow passes.
+
+## Links
+
+- [E2Engine website](https://e2engine.dev)
+- [E2Engine documentation](https://e2engine.dev/docs)
+- [E2Engine on GitHub](https://github.com/e2engine)
 
 ## License
 
